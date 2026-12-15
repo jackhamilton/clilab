@@ -23,7 +23,7 @@ repository = "https://github.com/jackhamilton/clilab"
 description = "Support crate for clilab"
 
 [dependencies]
-cli-builder-macros = { path = "crates/cli-builder-macros" }
+cli-builder-macros = { version = "~2", path = "crates/cli-builder-macros" }
 owo-colors = "4.4.2"
 
 [workspace.dependencies]
