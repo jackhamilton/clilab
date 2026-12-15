@@ -1,12 +1,12 @@
 [package]
 name = "clilab"
-version = "1.1.0"
-edition = "2024"
-license = "Unlicense"
-authors = ["Jack Hamilton jackham800@gmail.com"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
 keywords = ["cli", "macro"]
 categories = ["command-line-interface"]
-repository = "https://github.com/jackhamilton/clilab"
+repository.workspace = true
 description = "Macro to make cli creation easy. Also generates commands for help, version, and zsh completions."
 
 [workspace]
@@ -23,8 +23,9 @@ repository = "https://github.com/jackhamilton/clilab"
 description = "Support crate for clilab"
 
 [dependencies]
-cli-builder-macros = { version = "~2", path = "crates/cli-builder-macros" }
-owo-colors = "4.4.2"
+cli-builder-macros.workspace = true
+owo-colors.workspace = true
 
 [workspace.dependencies]
+cli-builder-macros = { version = "2.1.0", path = "crates/cli-builder-macros" }
 owo-colors = "4.4.2"
