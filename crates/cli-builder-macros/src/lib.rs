@@ -3,7 +3,6 @@ use proc_macro::TokenStream;
 use crate::cli_builder::cli_builder_impl;
 
 mod cli_builder;
-mod quoted;
 
 #[proc_macro]
 pub fn cli_builder(input: TokenStream) -> TokenStream {
