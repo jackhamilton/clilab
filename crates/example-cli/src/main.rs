@@ -8,8 +8,7 @@ cli_builder!(
             keyword: "run",
             description: "runs the test command",
             command: run,
-            // This flag will only work if passed alongside a run command, and will only appear in
-            // runtime_args for the run command's handler.
+            // This flag will only validate if passed alongside a run command
             command_specific_flags: vec![
                 CLIFlag {
                     short_flag: "m",

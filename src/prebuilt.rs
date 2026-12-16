@@ -1,4 +1,4 @@
-pub mod commands;
+mod commands;
 mod main_hook;
 mod help;
 mod completions;

@@ -78,7 +78,7 @@ pub fn cli_builder_impl(input: TokenStream) -> TokenStream {
                         short_keyword: Some("h"),
                         keyword: "help",
                         description: "prints help message (you are here)",
-                        command: |_| prebuilt::help_and_exit(&cli::build_runtime()),
+                        command: |_| prebuilt::help_and_exit(&cli::build_runtime(), 0),
                         command_specific_flags: vec![]
                     },
                     CLICommand {
