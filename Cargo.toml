@@ -13,7 +13,7 @@ description = "Macro to make cli creation easy. Also generates commands for help
 members = ["crates/cli-builder-macros", "crates/example-cli"]
 
 [workspace.package]
-version = "3.0.0"
+version = "3.0.1"
 edition = "2024"
 license = "Unlicense"
 authors = ["Jack Hamilton jackham800@gmail.com"]
@@ -27,5 +27,5 @@ cli-builder-macros.workspace = true
 owo-colors.workspace = true
 
 [workspace.dependencies]
-cli-builder-macros = { version = "3.0.0", path = "crates/cli-builder-macros" }
+cli-builder-macros = { version = "3.0.1", path = "crates/cli-builder-macros" }
 owo-colors = "4.4.2"

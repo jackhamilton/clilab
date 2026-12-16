@@ -27,8 +27,9 @@ cli_builder! {
         CLICommand {
             short_keyword: Some("t"),
             keyword: "test",
-            command: test_command,
             description: "Run a test",
+            command: test_command,
+            command_specific_flags: vec![]
         },
     ];
     flags = [];
@@ -42,13 +43,17 @@ fn test_command(_runtime_flags: &Vec<CLIFlagType>) {
 When run without arguments, it will trigger the built-in default, which is 'help':
 
 ```text
-$ cargo run --
+$ cargo run
 ------------------------ ProgramName Help ------------------------
 Commands:
-        help/h: prints help message (you are here)
-        version/v: prints tool version
-        completions: prints zsh completions for compinit, add to your shell by using something like znap's fpath command
-        test/t: Run a test
+
+[BUILTIN]
+    help/h: prints help message (you are here)
+    version/v: prints tool version
+    completions: prints zsh completions for compinit, add to your shell by using something like znap's fpath command
+
+[MAIN]
+    test/t: Run a test
 
 $ cargo run -- t
 This is a test
@@ -64,17 +69,25 @@ cli_builder! {
         CLICommand {
             short_keyword: Some("t"),
             keyword: "test",
-            command: test_command,
             description: "Run a test",
+            command: test_command,
+            command_specific_flags: vec![
+                CLIFlag {
+                    short_flag: "o",
+                    long_flag: "output",
+                    description: "sets the output file",
+                    argument_name: Some("file"),
+                }
+            ]
         },
     ];
     flags = [
         CLIFlag {
-            short_flag: "o",
-            long_flag: "output",
-            description: "sets the output file",
-            argument_name: Some("file"),
-        },
+            short_flag: "v",
+            long_flag: "verbose",
+            description: "Enables verbose output",
+            argument_name: None,
+        }
     ];
 }
 
@@ -92,68 +105,32 @@ fn test_command(runtime_flags: &Vec<CLIFlagType>) {
         .collect::<Vec<_>>()
         .join(", ");
 
-    println!("You passed the following flags: {}", flags);
+    // We provide this alongside two functions for getting arguments from argumented flags as part of flag_utils
+    if flag_utils::flag_present("verbose", &runtime_flags) {
+        println!("You passed the following flags: {}", flags);
+    }
 }
 ```
 
 Output:
 
 ```text
-$ cargo run -- t --output output.txt
-You passed the following flags: --output output.txt
-```
+$ cargo run -- h
 
-# Real world example
-This demonstrates quick destructuring of input and output argumented flags using filter_map and find_map.
+Commands:
 
-```rust
-use clilab::*;
+[BUILTIN]
+    help/h: prints help message (you are here)
+    version/v: prints tool version
+    completions: prints zsh completions for compinit, add to your shell by using something like znap's fpath command
 
-cli_builder! {
-	default = transcode;
-	commands = [
-		CLICommand {
-			short_keyword: Some("t"),
-			keyword: "transcode",
-			command: transcode,
-			description: "Transcode files or directories specified via input flags to the output directory.",
-		},
-	];
-	flags = [
-		CLIFlag {
-			short_flag: "i",
-			long_flag: "input",
-			description: "Provides an input to test. Can be a file or directory. Multiple are allowed.",
-			argument_name: Some("file_or_directory"),
-		},
-		CLIFlag {
-			short_flag: "o",
-			long_flag: "output",
-			description: "Specifies an output directory. Will be created if it doesn't exist.",
-			argument_name: Some("directory"),
-		},
-	];
-}
+[MAIN]
+    test/t: Run a test
+        -o, --output: sets the output file
 
-fn transcode(runtime_flags: &Vec<CLIFlagType>) {
-	let output_dir = runtime_flags
-		.iter()
-		.find_map(|item| match item {
-			CLIFlagType::ArgumentedFlag(flag, arg) if flag.long_flag == "output" => Some(arg),
-			_ => None,
-		})
-		.expect("Error: You must provide an output directory.");
+Flags:
+    -v, --verbose: Enables verbose output
 
-	let input_dirs: Vec<&String> = runtime_flags
-		.iter()
-		.filter_map(|item| match item {
-			CLIFlagType::ArgumentedFlag(flag, arg) if flag.long_flag == "input" => Some(arg),
-			_ => None,
-		})
-		.collect();
-	assert!(
-		!input_dirs.is_empty(),
-		"Error: You must provide at least one input file or directory."
-	)
-}
+$ cargo run -- t --output output.txt -v
+You passed the following flags: --output output.txt, --verbose
 ```
