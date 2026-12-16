@@ -5,13 +5,12 @@ This macro makes it really easy to make simple CLI programs. It handles keeping 
 # Generated command syntax
 
 We generate a CLI with the following basic rules:
-- Runnable code, e.g. commands, are alphanumeric nouns with no flag syntax. ex: "ProgramName run"
-- Short flags have one dash, ex: "ProgramName -f"
-- Long flags have two dashes, ex: "ProgramName --flag"
-- All programs have 'help, version, zsh_completions' generated for you as default commands.
-    - As such, these are reserved as function names in your program because the macro generates them.
+- Runnable code, e.g. commands, are alphanumeric nouns with no flag syntax. ex: ```ProgramName run```
+- Short flags have one dash, ex: ```ProgramName -f```
+- Long flags have two dashes, ex: ```ProgramName --flag```
+- All programs have ```help```, ```version```, ```zsh_completions``` generated for you as default commands.
 
-We generate a main function for your program, which we use to parse args and trigger functions. Any code you want to be part of the program should be exposed by providing a command that maps to the function you want to run, which should accept a `&Vec<CLIFlagType>` to read in any flags the user passes when calling it. All flags are universal.
+We generate a main function for your program, which we use to parse args and trigger functions. Any code you want to be part of the program should be exposed by providing a command that maps to the function you want to run, which should accept a `&Vec<CLIFlagType>` to read in any flags the user passes when calling it. All flags are universal. If you don't need flags, you can instead specify ```command: |_| test_command``` and then write a plain ```fn test_command() {}```.
 
 Argument-taking flags are represented by `CLIFlagType::ArgumentedFlag(flag, value)`; other flags use `CLIFlagType::UnargumentedFlag(flag)`. You can use the ```CLIFlagType::flag()``` convenience function to just get the CLIFlag portion.
 
