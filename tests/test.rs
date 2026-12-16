@@ -1,5 +1,4 @@
 mod test {
-    use cli_builder_macros::cli_builder;
     use clilab::*;
 
     cli_builder!(
@@ -10,6 +9,7 @@ mod test {
                     keyword: "run",
                     description: "runs the test command",
                     command: run,
+                    command_specific_flags: vec![]
                  },
              ];
              flags = [

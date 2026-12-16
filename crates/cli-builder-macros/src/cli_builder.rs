@@ -78,19 +78,22 @@ pub fn cli_builder_impl(input: TokenStream) -> TokenStream {
                         short_keyword: Some("h"),
                         keyword: "help",
                         description: "prints help message (you are here)",
-                        command: |_| prebuilt_commands::help_and_exit(&cli::build_runtime())
+                        command: |_| prebuilt::help_and_exit(&cli::build_runtime()),
+                        command_specific_flags: vec![]
                     },
                     CLICommand {
                         short_keyword: Some("v"),
                         keyword: "version",
                         description: "prints tool version",
-                        command: |_| prebuilt_commands::version_and_exit()
+                        command: |_| prebuilt::version_and_exit(),
+                        command_specific_flags: vec![]
                     },
                     CLICommand {
                         short_keyword: None,
                         keyword: "completions",
                         description: "prints zsh completions for compinit, add to your shell by using something like znap's fpath command",
-                        command: |_| prebuilt_commands::completions_and_exit(&cli::build_runtime())
+                        command: |_| prebuilt::completions_and_exit(&cli::build_runtime()),
+                        command_specific_flags: vec![]
                     },
                     #(#commands ,)*
                 ],
@@ -104,7 +107,7 @@ pub fn cli_builder_impl(input: TokenStream) -> TokenStream {
 
     fn main() {
         let runtime = cli::build_runtime();
-        prebuilt_commands::main_hook(&runtime);
+        prebuilt::main_hook(&runtime);
     }
             };
 

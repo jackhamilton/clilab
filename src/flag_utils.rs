@@ -1,7 +1,7 @@
 use crate::CLIFlagType;
 
 /// A flag can be passed multiple times. Gives all arguments for a given flag
-pub fn get_flag_arguments(flag_long: &str, flags: &Vec<CLIFlagType>) -> Vec<String> {
+pub fn get_arguments_for_flags_matching(flag_long: &str, flags: &Vec<CLIFlagType>) -> Vec<String> {
 	flags
 		.iter()
 		.flat_map(|item| match item {
@@ -14,7 +14,7 @@ pub fn get_flag_arguments(flag_long: &str, flags: &Vec<CLIFlagType>) -> Vec<Stri
 }
 
 /// If your flag should only be passed once, use this instead to just return the first
-pub fn get_flag_first_argument(flag_long: &str, flags: &Vec<CLIFlagType>) -> Option<String> {
+pub fn get_argument_for_first_flag_matching(flag_long: &str, flags: &Vec<CLIFlagType>) -> Option<String> {
 	flags.iter().find_map(|item| match item {
 		CLIFlagType::ArgumentedFlag(flag, arg) if flag.long_flag == flag_long => Some(arg.clone()),
 		_ => None,
